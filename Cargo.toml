@@ -1,0 +1,36 @@
+[package]
+name = "cargo-velocity"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "A Cargo subcommand that speeds up Rust builds with a shared sccache compile cache and a dev mode that keeps incremental compilation"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+documentation = "https://docs.rs/cargo-velocity"
+exclude = ["/.github", "/scripts"]
+keywords = ["cargo", "build", "sccache", "incremental", "compile-time"]
+categories = ["development-tools::cargo-plugins", "development-tools::build-utils"]
+
+[lib]
+name = "cargo_velocity"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cargo-velocity"
+path = "src/main.rs"
+
+[[bin]]
+name = "velocity-passthrough"
+path = "src/bin/velocity-passthrough.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
